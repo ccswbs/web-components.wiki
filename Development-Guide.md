@@ -101,7 +101,7 @@ For more information on how to build components, see the source code of the exis
 
 Its important the whenever a new component is added, or an older one has new features, that there is good documentation explaining how the component is actually used.
 
-To document a component, create a folder named after your component in the docs folder and create a readme.md file in that folder (ex. `docs/YOURCOMPONENT/readme.md`). For your readme.md file follow this template.
+To document a component, create a page in the [wiki](https://github.com/ccswbs/web-components/wiki) named after your component. For the page content follow this template:
 
 ```markdown
 # COMPONENT NAME
