@@ -53,11 +53,3 @@ Some of the components were designed with specific fonts in mind, for example th
 ```
 
 Note the components will still function exactly as expected if these fonts are not included, but may differ slightly in looks.
-
-## Using the components
-
-[See the documentation for each component](/docs/components)
-
-## Developing the components
-
-[See the development guide](/development-guide.md)
