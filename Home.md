@@ -1,9 +1,7 @@
-# University of Guelph Web Components Library
-
 This is a collection of web components for use on various University of Guelph web pages. These components are
 built using [Svelte](https://svelte.dev/), a compiler which makes developing component libraries fast and simple.
 
-## Including the components in a page
+# Including the components in a page
 
 The best way to include the components in a page is to use [unpkg](https://www.unpkg.com), a fast and global CDN for everything on npm.
 
@@ -42,7 +40,7 @@ Including the components this way, ensures that your page will run as expected, 
 
 For more information, check out the guide on [the unpkg website](https://www.unpkg.com).
 
-### Fonts
+## Fonts
 
 Some of the components were designed with specific fonts in mind, for example the uofg-header uses Roboto Condensed, a web font that is not included in most browsers/systems. As a result, it is recommended you include these fonts using the Google Fonts API:
 
