@@ -34,8 +34,7 @@ This will install all the dependencies for the project. Note that this may take 
 There are a few important folders in this repo:
 
 - `src/components`: This is where all the components are stored. Each component is a single svelte file.
-- `src/styles/global.css`: This is where global styles are stored. This acts as a place to define css variables as well as any
-  other styles that are needed outside the shadow dom of the components.
+- `src/styles/global.css`: This is where global styles are stored. This acts as a place to define css variables as well as placeholder styles for the components while they are loaded into the package (for example, uofg-header has styles to display a black bar while it loads on the page)
 - `src/styles/tailwind.css`: This is the base TailwindCSS stylesheet. You can define layers here, for more information see [here](https://tailwindcss.com/docs/functions-and-directives#layer).
 - `index.html`: This is the html file for the demo page. This is where you can add new components and other markup
   to the demo page to test.
