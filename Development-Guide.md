@@ -166,4 +166,4 @@ Before publishing a new production version of the package, it is important to do
 
 1. Test the package on the demo page.
 2. Ensure all the components have documentation.
-3. Publish a beta version of the package first (e.g. `npm version {premajor | preminor | prepatch}`) and test it on other environments. For example, if you have access to [Netlify](https://app.netlify.com/sites/ugconthub), you can modify the environment variable UOFG_WC_VERSION from 1.x.x to whatever your beta version is and test the package on content hub pages.
+3. Publish a beta version of the package first (e.g. `npm version {premajor | preminor | prepatch}`) and test it on other environments. For example, if you have access to [Netlify](https://app.netlify.com/sites/ugconthub), you can modify the environment variable UOFG_WC_VERSION from 1.x.x to whatever your beta version is and test the package on content hub pages. Another way is using the Requestly chrome extension to test locally on any page, see the following [guide](https://app.tango.us/app/workflow/Using-Requestly-to-Test--uoguelph-web-components-06b2ee0c63c0416d8c31080a767222ef)
