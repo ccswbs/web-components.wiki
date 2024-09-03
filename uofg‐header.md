@@ -44,6 +44,16 @@ For example, [https://www.uoguelph.ca/convocation](https://www.uoguelph.ca/convo
 
 Note that page-title and page-url are meaningless unless sub nav/page specific content is provided.
 
+## Variants
+
+Currently there is one variant of the header, the dual brand variant meant for Slate templates. 
+
+For example:
+
+```html
+<uofg-header varaint="dual-brand"</uofg-header>
+```
+
 <!-- Auto Generated Below -->
 
 
@@ -53,6 +63,7 @@ Note that page-title and page-url are meaningless unless sub nav/page specific c
 | ----------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------- |
 | `pageTitle` | `page-title` | The title of the department/topic that the header is being used for. For example, for the Convocation pages, this would be set to "Convocation".                                            | `string` | `''`    |
 | `pageUrl`   | `page-url`   | The URL to the home/landing page of the department/topic the header is being used for. For example, for the Convocation pages, this would be set to "https://www.uoguelph.ca/convocation/". | `string` | `''`    |
+| `variant`   | `variant`   | Which variant of the header to use, currently only one exists, the `dual-brand` variant. | `string` | `''`    |
 
 ----------------------------------------------
 
