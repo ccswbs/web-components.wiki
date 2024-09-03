@@ -51,7 +51,7 @@ Currently there is one variant of the header, the dual brand variant meant for S
 For example:
 
 ```html
-<uofg-header varaint="dual-brand"</uofg-header>
+<uofg-header variant="dual-brand"</uofg-header>
 ```
 
 <!-- Auto Generated Below -->
