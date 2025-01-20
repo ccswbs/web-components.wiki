@@ -1,11 +1,12 @@
-This is a collection of web components for use on various University of Guelph web pages. These components are
-built using [Svelte](https://svelte.dev/), a compiler which makes developing component libraries fast and simple.
+# University of Guelph Web Components
 
-# Including the components in a page
+This is a library of web components designed for use across various University of Guelph websites. These components are built with [Svelte](https://svelte.dev/), a compiler/framework that simplifies the development of component libraries.
 
-The best way to include the components in a page is to use [unpkg](https://www.unpkg.com), a fast and global CDN for everything on npm.
+## Adding Components to a Page
 
-Put the following in the head of your HTML to always load the latest version
+The recommended method for including the web components in your page is to use [unpkg](https://www.unpkg.com), a fast, globally available CDN for npm packages.
+
+To always load the latest version, add the following to the `<head>` of your HTML:
 
 ```html
 <link
@@ -18,12 +19,30 @@ Put the following in the head of your HTML to always load the latest version
 ></script>
 ```
 
-Loading the latest version is not best practice, as a new version of the package may be released which has breaking changes and may result in your page being affected.
+### Including a single component
 
-Instead, it's best to specify a semver range. As the package follows semantic versioning, versions follow this syntax:
-`x.x.x` where the first x represents major releases with potentially breaking changes, the second is minor releases with new features but maintains backwards compatibility, and finally the third which represents small bug fixes which are also backwards compatible.
+Using `uofg-web-components.esm.js` will load all the web-components in the library, which may not be what you desire.
 
-For example `1.x.x` represents the latest version of the v1 major release.
+You can load each component individually, and thus can load only the components you are planning on using, by replacing the `uofg-web-components.esm.js` in the `src` attribute in the `script` with the name of the component you want. For example, if I only want to load the header:
+
+```html
+<script
+  type="module"
+  src="https://unpkg.com/@uoguelph/web-components/dist/uofg-web-components/uofg-header.esm.js"
+></script>
+```
+
+### Best Practice: Specify a Version Range
+
+While loading the latest version ensures you're using the most current features, it’s not always best practice. New releases may introduce breaking changes that could impact your page’s functionality. Instead, it’s safer to specify a version range following semantic versioning (semver).
+
+Semantic versioning follows the format `x1.x2.x3`:
+
+- **Major (x1)**: Potentially breaking changes.
+- **Minor (x2)**: New features, backward compatible.
+- **Patch (x3)**: Bug fixes, backward compatible.
+
+For example, specifying `1.x.x` will ensure you get the latest release of version 1 (without breaking changes). Here's how you can do it:
 
 ```html
 <link
@@ -36,18 +55,16 @@ For example `1.x.x` represents the latest version of the v1 major release.
 ></script>
 ```
 
-Including the components this way, ensures that your page will run as expected, until you are ready to update to the latest major release.
+Using a version range like this will prevent unexpected issues and ensure stability until you’re ready to upgrade to a new major release.
 
-For more information, check out the guide on [the unpkg website](https://www.unpkg.com).
+For more details, refer to the [unpkg documentation](https://www.unpkg.com).
 
 ## Fonts
 
-Some of the components were designed with specific fonts in mind, for example the uofg-header uses Roboto Condensed, a web font that is not included in most browsers/systems. As a result, it is recommended you include these fonts using the Google Fonts API:
+Some components, such as the `uofg-header`, are designed with specific fonts in mind, like **Roboto Condensed**. This font is not typically available by default in most browsers or systems. To ensure your components look as intended, we recommend adding the required fonts via Google Fonts:
 
-```html
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet" />
-```
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet" />
 
-Note the components will still function exactly as expected if these fonts are not included, but may differ slightly in looks.
+While the components will still function without these fonts, their appearance may differ slightly from the intended design.
