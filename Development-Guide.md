@@ -172,7 +172,7 @@ Good documentation is essential whenever you add a new component or update an ex
 
   You should test on multiple different environments such as [the Content Hub](https://app.netlify.com/sites/ugconthub). You can modify the `UOFG_WC_VERSION` environment variable on a branch build on Netlify to test beta versions on content hub pages.
 
-  Another method is using the [Requestly Chrome extension](https://app.tango.us/app/workflow/Using-Requestly-to-Test--uoguelph-web-components-06b2ee0c63c0416d8c31080a767222ef) for local testing. Alternatively, you can use tools like the [Requestly](https://www.requestly.in/) Chrome extension to test locally.
+  Another method is using the [Requestly Chrome extension](https://app.tango.us/app/workflow/Using-Requestly-to-Test--uoguelph-web-components-06b2ee0c63c0416d8c31080a767222ef) for local testing.
 
 - **Don't Overwrite Production Version**  
   When publishing a pre-release version, ensure the `--preid` flag is used to avoid overwriting the current production version. For example, if the current version is `1.0.0` and you want to create a pre-release version of `1.1.0`, run:
