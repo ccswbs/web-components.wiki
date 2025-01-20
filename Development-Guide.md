@@ -1,169 +1,187 @@
 # University of Guelph Web Components Library
 
-It is recommended that you read/go through the following before continuing. This will give you a good understanding of how the components are built and how to develop them.
+Before you begin, it's recommended to familiarize yourself with the following resources. These will provide you with a good understanding of the tools and concepts used in the development of these components:
 
 - [Svelte Tutorial](https://learn.svelte.dev/tutorial/welcome-to-svelte)
-- [Svelte Docs](https://svelte.dev/docs/introduction)
-- [TailwindCSS docs](https://tailwindcss.com)
-- [Svelte Custom Elements Docs](https://svelte.dev/docs/custom-elements-api)
-- [Web Components Explained](https://developer.mozilla.org/en-US/docs/Web/API/Web_components)
+- [Svelte Documentation](https://svelte.dev/docs/introduction)
+- [TailwindCSS Documentation](https://tailwindcss.com)
+- [Svelte Custom Elements Documentation](https://svelte.dev/docs/custom-elements-api)
+- [Web Components Overview](https://developer.mozilla.org/en-US/docs/Web/API/Web_components)
 
 ## Getting Started
 
-To start, clone this repo to a new directory:
+To begin, clone the repository into a new directory:
 
-```bash
-git clone git@github.com:ccswbs/web-components.git
-cd web-components
-```
+    git clone git@github.com:ccswbs/web-components.git
+    cd web-components
 
-### Installing dependencies
+### Installing Dependencies
 
-We use [npm](https://www.npmjs.com/) to manage dependencies. If you don't have npm installed, you can download it [here](https://www.npmjs.com/get-npm).
+This project uses [npm](https://www.npmjs.com/) for dependency management. If you don't have npm installed, download it [here](https://www.npmjs.com/get-npm).
 
-Once installed, run the following command.
+Once npm is installed, run the following command to install the project's dependencies:
 
-```bash
-npm install
-```
+    npm install
 
-This will install all the dependencies for the project. Note that this may take a while. Once the command is complete, you are ready to start developing the components.
+This may take some time, depending on your network and system speed. Once completed, you're ready to begin developing the components.
 
 ## Folder Structure
 
-There are a few important folders in this repo:
+Here’s an overview of the key directories and files in the repository:
 
-- `src/components`: This is where all the components are stored. Each component is a single svelte file.
-- `src/styles/global.css`: This is where global styles are stored. This acts as a place to define css variables as well as placeholder styles for the components while they are loaded into the package (for example, uofg-header has styles to display a black bar while it loads on the page)
-- `src/styles/tailwind.css`: This is the base TailwindCSS stylesheet. You can define layers here, for more information see [here](https://tailwindcss.com/docs/functions-and-directives#layer).
-- `index.html`: This is the html file for the demo page. This is where you can add new components and other markup
-  to the demo page to test.
-- `src/main.js`: This is the main entry point for the components library. When you add a new component, you must import it
-  and then export it here, unless you do not want the new component to be included in the main library and wish for it to be included separately.
-- `src/lib`: This is where utility code that is meant to be used by multiple components lives. For example
-  the `font-awesome-icon.tsx` file is a svelte component that used to display font awesome icons using the Font Awesome JavaScript/SVG library.
-- `tailwind.config.js`: This is our TailwindCSS config file, it contains the definition of our TailwindCSS theme. For the most part this file should be left untouched unless you need to modify a theme value.
-- `dist/uofg-web-components`: This is where the components are built to. This directory is automatically generated and should not be
-  modified.
-- `docs`: This is where documentation of each individual component lives.
+- `src/components`: Contains all the components as individual Svelte files.
+- `src/styles/global.css`: Holds global styles, including CSS variables and placeholder styles for components as they load (e.g., a temporary black bar for `uofg-header`).
+- `src/styles/tailwind.css`: The base TailwindCSS stylesheet. You can define layers here. For more information, refer to the [TailwindCSS documentation](https://tailwindcss.com/docs/functions-and-directives#layer).
+- `index.html`: The demo page HTML. Use this file to add components and test them in a browser.
+- `src/main.js`: The entry point for the component library. Any new components should be imported and exported here unless you intend for them to be excluded from the main library and bundled separately.
+- `src/lib`: Utility code shared across components. For instance, the `font-awesome-icon.tsx` component facilitates the use of Font Awesome icons.
+- `tailwind.config.js`: The TailwindCSS configuration file that defines the project's theme. Modify it only if necessary.
+- `dist/uofg-web-components`: The directory where built components are output. This should not be modified directly.
+- `docs`: Documentation for each component is stored here.
 
-## Building the components
+## Building the Components
 
-During development, you can start a local development server with the following command:
+During development, you can launch a local server with the following command:
 
-```bash
-npm dev
-```
+    npm dev
 
-This will open a browser window with a demo page for the components. As you make changes to the components, the page
-will automatically reload to reflect the changes.
+This will open a demo page in your browser. As you update components, the page will automatically reload to reflect the changes.
 
-As was mentioned above the html file for the demo page can be found at `index.html`.
+The demo page can be found in the `index.html` file.
 
-To build the components for production, run the following command:
+To build the components for production, use the following command:
 
-```bash
-npm run build
-```
+    npm run build
 
-This will build the components and output them to the `dist/uofg-web-components` directory.
+This will build the components and place them in the `dist/uofg-web-components` directory.
 
-## Adding a new component
+## Adding a New Component
 
-To add a new component, create a svelte file in the `src/components` directory. The name of the file should be the name of the component in kebab case and must begin with `uofg` (ex. `uofg-my-component.svelte`).
+To add a new component:
 
-Below is an example of the bare minimum needed for a component:
+1.  Create a new Svelte file in the `src/components` directory.
+2.  Name the file using kebab-case and begin with `uofg-` (e.g., `uofg-my-component.svelte`).
 
-```svelte
-<svelte:options
-  customElement={{
-    tag: 'uofg-my-component',
-    extend: customElementConstructor => {
-      return class extends customElementConstructor {
-        constructor() {
-          super();
-          attachTailwind(this.shadowRoot);
+Here’s an example of a basic component setup:
+
+    <svelte:options
+      customElement={{
+        tag: 'uofg-my-component',
+        extend: customElementConstructor => {
+          return class extends customElementConstructor {
+            constructor() {
+              super();
+              attachTailwind(this.shadowRoot);
+            }
+          }
         }
-      }
-    }
-  }}
-/>
+      }} />
 
-<script lang="ts">
-  import { attachTailwind } from '../../utils/tailwind';
-</script>
-```
+    <script lang="ts">
+      import { attachTailwind } from '../../utils/tailwind';
+    </script>
 
-For more information on how to build components, see the source code of the existing components.
+For more details on building components, refer to the existing components in the `src/components` folder.
 
-## Documenting a component
+## Documenting a Component
 
-Its important the whenever a new component is added, or an older one has new features, that there is good documentation explaining how the component is actually used.
+Good documentation is essential whenever you add a new component or update an existing one. To document a component:
 
-To document a component, create a page in the [wiki](https://github.com/ccswbs/web-components/wiki) named after your component. For the page content follow this template:
+1.  Create a new page in the [Wiki](https://github.com/ccswbs/web-components/wiki), named after the component.
+2.  Follow this template for the documentation:
 
-```markdown
-# COMPONENT NAME
+    # COMPONENT NAME
 
-GIVE A GOOD DESCRIPTION OF THE COMPONENT
+    Provide a clear description of the component.
 
-## Usage
+    ## Usage
 
-GIVE AN EXAMPLE OF HOW TO USE THE COMPONENT
+    Provide an example of how to use the component.
 
-## Properties
+    ## Properties
 
-| Property | Attribute | Description | Type | Default |
-| -------- | --------- | ----------- | ---- | ------- |
+    | Property | Attribute | Description | Type | Default |
+    | -------- | --------- | ----------- | ---- | ------- |
 
-## Events
+    ## Events
 
-| Event | Description | Type |
-| ----- | ----------- | ---- |
+    | Event | Description | Type |
+    | ----- | ----------- | ---- |
 
-## Methods
+    ## Methods
 
-### `methodName(parameter: parameterType) => returnType`
+    ### `methodName(parameter: parameterType) => returnType`
 
-DESCRIPTION OF THE METHOD
+    Description of the method.
 
-#### Parameters
+    #### Parameters
 
-| Name | Type | Description |
-| ---- | ---- | ----------- |
+    | Name | Type | Description |
+    | ---- | ---- | ----------- |
 
-#### Returns
+    #### Returns
 
-Type: `RETURN_TYPE`
+    Type: `RETURN_TYPE`
 
-## CSS Custom Properties
+    ## CSS Custom Properties
 
-| Property | Description | Default |
-| -------- | ----------- | ------- |
+    | Property | Description | Default |
+    | -------- | ----------- | ------- |
 
-## Shadow Parts
+    ## Shadow Parts
 
-| Part               | Description                       |
-| ------------------ | --------------------------------- |
+    | Part | Description |
+    | ---- | ----------- |
 
+    ***
 
----
-
-[University of Guelph Web Components](https://github.com/ccswbs/web-components)
-```
+    [University of Guelph Web Components](https://github.com/ccswbs/web-components)
 
 ## Publishing to npm
 
-The University of Guelph Web Components Library is hosted as a npm package, making it simpler for development teams to use it. As a result when changes are made, the package must be republished to npm.
+### Steps to Publish
 
-To publish you must do the following:
+1.  **Ensure npm Access**  
+    Make sure you have an npm account with access to the organization hosting the package: [@uoguelph/uofg-styles](https://www.npmjs.com/package/@uoguelph/uofg-styles).
+2.  **Update Version**  
+    Increment the version number according to [semantic versioning](https://docs.npmjs.com/about-semantic-versioning). To do this, run the [npm version command](https://docs.npmjs.com/cli/v8/commands/npm-version):
 
-1. Ensure you have a npm account with organization access to [https://www.npmjs.com/package/@uoguelph/web-components](https://www.npmjs.com/package/@uoguelph/web-components).
-2. Update the package version using the command `npm version NEW_VERSION_NUMBER_HERE`. Note the version number must follow the semantic version guidelines outlined [here](https://docs.npmjs.com/about-semantic-versioning) or instead of specifying the version your self use one of the following `major | minor | patch | premajor | preminor | prepatch` (NOTE: `premajor | preminor | prepatch` must be followed with `--preid rc` )
-3. Finally, publish the package using the command `npm publish `.
+    ```bash
+    npm version NEW_VERSION_NUMBER_HERE
+    ```
 
-Before publishing a new production version of the package, it is important to do the following:
+    You can also use predefined version increments like `major`, `minor`, `patch`, or pre-release versions such as `premajor`, `preminor`, `prepatch`, or `prerelease`. For pre-release versions, specify the `--preid` flag, for example:
 
-1. Test the package on the demo page.
-2. Ensure all the components have documentation.
-3. Publish a beta version of the package first (e.g. `npm version {premajor | preminor | prepatch}`) and test it on other environments. For example, if you have access to [Netlify](https://app.netlify.com/sites/ugconthub), you can modify the environment variable UOFG_WC_VERSION from 1.x.x to whatever your beta version is and test the package on content hub pages. Another way is using the Requestly chrome extension to test locally on any page, see the following [guide](https://app.tango.us/app/workflow/Using-Requestly-to-Test--uoguelph-web-components-06b2ee0c63c0416d8c31080a767222ef)
+    ```bash
+    npm version preminor --preid=rc
+    ```
+
+3.  **Publish to npm**  
+    After updating the version, publish the package:
+
+    ```bash
+    npm publish
+    ```
+
+---
+
+### Important Considerations
+
+- **Test Before Production**  
+  Always publish a beta version (using `premajor`, `preminor`, `prepatch`, or `prerelease`) before publishing a stable release.
+
+  You should test on multiple different environments such as [the Content Hub](https://app.netlify.com/sites/ugconthub). You can modify the `UOFG_WC_VERSION` environment variable on a branch build on Netlify to test beta versions on content hub pages.
+
+  Another method is using the [Requestly Chrome extension](https://app.tango.us/app/workflow/Using-Requestly-to-Test--uoguelph-web-components-06b2ee0c63c0416d8c31080a767222ef) for local testing. Alternatively, you can use tools like the [Requestly](https://www.requestly.in/) Chrome extension to test locally.
+
+- **Don't Overwrite Production Version**  
+  When publishing a pre-release version, ensure the `--preid` flag is used to avoid overwriting the current production version. For example, if the current version is `1.0.0` and you want to create a pre-release version of `1.1.0`, run:
+
+  ```bash
+  npm version preminor --preid=rc
+  ```
+
+  The preid doesn't nessessarily need to be `rc` but it must NOT be left blank. Other fitting preids are `alpha` or `beta`
+
+- **Verify Version**  
+  Double-check the `package.json` file to ensure the correct version number is set before publishing.
