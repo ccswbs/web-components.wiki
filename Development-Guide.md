@@ -142,6 +142,10 @@ Good documentation is essential whenever you add a new component or update an ex
 - **Verify Version**  
   Double-check the `package.json` file to ensure the correct version number is set before publishing.
 
+- **Make sure all changes are pushed**
+  
+  Double check that any changes you've made are committed in git, and those commits are pushed to GitHub.
+
 - **Publishing a Test Version**
 
   When publishing, make sure to include `--tag YOUR_PREID`. This will ensure that your pre-release version doesn't get tagged as the latest release. For example, if I created my package version with `--preid=rc`, then I would publish using the command
