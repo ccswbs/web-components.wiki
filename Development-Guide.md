@@ -85,57 +85,7 @@ For more details on building components, refer to the existing components in the
 
 ## Documenting a Component
 
-Good documentation is essential whenever you add a new component or update an existing one. To document a component:
-
-1.  Create a new page in the [Wiki](https://github.com/ccswbs/web-components/wiki), named after the component.
-2.  Follow this template for the documentation:
-
-    # COMPONENT NAME
-
-    Provide a clear description of the component.
-
-    ## Usage
-
-    Provide an example of how to use the component.
-
-    ## Properties
-
-    | Property | Attribute | Description | Type | Default |
-    | -------- | --------- | ----------- | ---- | ------- |
-
-    ## Events
-
-    | Event | Description | Type |
-    | ----- | ----------- | ---- |
-
-    ## Methods
-
-    ### `methodName(parameter: parameterType) => returnType`
-
-    Description of the method.
-
-    #### Parameters
-
-    | Name | Type | Description |
-    | ---- | ---- | ----------- |
-
-    #### Returns
-
-    Type: `RETURN_TYPE`
-
-    ## CSS Custom Properties
-
-    | Property | Description | Default |
-    | -------- | ----------- | ------- |
-
-    ## Shadow Parts
-
-    | Part | Description |
-    | ---- | ----------- |
-
-    ***
-
-    [University of Guelph Web Components](https://github.com/ccswbs/web-components)
+Good documentation is essential whenever you add a new component or update an existing one. The web-components library uses [Storybook](https://storybook.js.org/docs) for its documentation To document a component, you must update/create the stories relevant to the component. See the examples in the source code for more details.
 
 ## Publishing to npm
 
