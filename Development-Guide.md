@@ -113,6 +113,12 @@ Good documentation is essential whenever you add a new component or update an ex
     npm publish
     ```
 
+    If you are publishing a pre-release version, then make sure to specify the `--tag` flag, for example:
+
+    ```bash
+    npm publish --tag rc
+    ```
+
 ---
 
 ### Important Considerations
